@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-from typing import Dict, List, Tuple
 
 from src.agents.q_learning import QLearningAgent
 from src.envs.cliff_walking import CliffWalkingEnv
@@ -13,7 +12,7 @@ def evaluate_greedy_policy(
     env: CliffWalkingEnv,
     agent: QLearningAgent,
     max_steps: int = 100,
-) -> Tuple[List[int], float, bool]:
+) -> tuple[list[int], float, bool]:
     """Roll out the learned greedy policy without exploration."""
     state = env.reset()
     trajectory = [state]
@@ -41,7 +40,7 @@ def run_simulation(
     max_steps_per_episode: int = 500,
     seed: int = 42,
     verbose: bool = True,
-) -> Dict[str, object]:
+) -> dict[str, object]:
     """Train a Q-Learning agent on Cliff Walking and evaluate the learned policy."""
     env = CliffWalkingEnv(seed=seed)
     agent = QLearningAgent(
@@ -53,7 +52,7 @@ def run_simulation(
         seed=seed,
     )
 
-    episode_rewards: List[float] = []
+    episode_rewards: list[float] = []
 
     if verbose:
         print(f"Starting Q-Learning training for {episodes} episodes (seed={seed})...")

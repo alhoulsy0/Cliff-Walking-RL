@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Optional, Sequence
+from collections.abc import Sequence
+
 import numpy as np
 
 
@@ -17,7 +18,7 @@ class QLearningAgent:
         gamma: float = 0.99,
         epsilon: float = 0.1,
         epsilon_min: float = 0.01,
-        seed: Optional[int] = None,
+        seed: int | None = None,
     ) -> None:
         if state_count <= 0 or action_count <= 0:
             raise ValueError("state_count and action_count must be positive integers.")
