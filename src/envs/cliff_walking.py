@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from typing import List, Optional, Tuple
 import numpy as np
 
 
@@ -26,14 +25,14 @@ class CliffWalkingEnv:
     ACTION_UP = 2
     ACTION_DOWN = 3
 
-    def __init__(self, height: int = 4, width: int = 12, seed: Optional[int] = None) -> None:
+    def __init__(self, height: int = 4, width: int = 12, seed: int | None = None) -> None:
         self.height = height
         self.width = width
         self.start_pos = (0, height - 1)
         self.goal_pos = (width - 1, height - 1)
 
         self.pos_x, self.pos_y = self.start_pos
-        self.action_space: List[int] = [
+        self.action_space: list[int] = [
             self.ACTION_LEFT,
             self.ACTION_RIGHT,
             self.ACTION_UP,
@@ -57,7 +56,7 @@ class CliffWalkingEnv:
         self.fell_off_cliff = False
         return self._encode_state(self.pos_x, self.pos_y)
 
-    def step(self, action: int) -> Tuple[int, float, bool]:
+    def step(self, action: int) -> tuple[int, float, bool]:
         """Apply an action and return (next_state, reward, done)."""
         if action not in self.action_space:
             raise ValueError(f"Invalid action {action!r}. Expected one of {self.action_space}.")
@@ -87,12 +86,12 @@ class CliffWalkingEnv:
         """Sample a uniform random action."""
         return int(self._rng.choice(self.action_space))
 
-    def render_to_string(self, path: Optional[List[int]] = None) -> str:
+    def render_to_string(self, path: list[int] | None = None) -> str:
         """Return an ASCII visualization of the gridworld."""
         path_set = set(path) if path else set()
-        rows: List[str] = []
+        rows: list[str] = []
         for y in range(self.height):
-            cells: List[str] = []
+            cells: list[str] = []
             for x in range(self.width):
                 state = self._encode_state(x, y)
                 if (x, y) == (self.pos_x, self.pos_y):
@@ -108,7 +107,7 @@ class CliffWalkingEnv:
             rows.append(" ".join(cells))
         return "\n".join(rows)
 
-    def render(self, path: Optional[List[int]] = None) -> None:
+    def render(self, path: list[int] | None = None) -> None:
         """Print the ASCII gridworld to stdout."""
         print(self.render_to_string(path=path))
 
